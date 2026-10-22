@@ -1714,7 +1714,10 @@ hidden, rendered at 2x and saved at 1x; the owner: "have it reflect the
 theme of the actual site better, and don't have it mention roboflow"). It
 was a separate card (a big AS mark, the old fonts, "AI Engineer at
 Roboflow"), and the og/twitter DESCRIPTIONS no longer name Roboflow either;
-the search `description` and the JSON-LD still do. Re-run it after the hero
+the search `description` and the JSON-LD still do. Oct 21: re-shot with the
+new line under the name, "Robotics Research Engineer" (`.hero-tagline`, the
+owner's words; on screens under 790px tall the portrait comes down a step so
+the hero is still one screen at 1366x768), `?v=3`. Re-run it after the hero
 changes and bump the `?v=` on the image URLs, or the platforms keep their
 cached copy. Roboflow stays in the PRESENT tense everywhere (the
 owner). Hero chips: Robotics first, Embodied AI last.

@@ -151,6 +151,12 @@ export default function Hero() {
         <span aria-hidden="true"><BlurText text={NAME} startDelay={0.15} /></span>
       </h1>
 
+      {/* The role under the name (the owner, Oct 21: "make the tagline under
+          my name be Robotics Research Engineer") */}
+      <p className="hero-tagline">
+        <BlurText text="Robotics Research Engineer" delay={90} startDelay={0.75} />
+      </p>
+
       <div className="hero-chips" role="list" aria-label="Fields">
         {KEYWORDS.map((k, i) => <HeroChip key={k} label={k} index={i} />)}
       </div>
