@@ -1,4 +1,5 @@
 import { onScroll } from './scrollDriver';
+import { track as count } from './analytics';
 
 // Links to a page, and to a card's modal (the owner, Oct 10: "When the modal
 // is open, have it so pasting the url somewhere else automatically opens to
@@ -68,6 +69,7 @@ function track() {
   if (at === page) return;
   page = at;
   write('replaceState', hashOf(at));
+  count('section_view', { section: at });
 }
 
 const topOf = el => el.getBoundingClientRect().top + scrollY;
@@ -148,12 +150,13 @@ export function linkOpened(card) {
   const instant = fromLink && instantNext;
   following = null;
   page = at;
+  count('modal_open', { section: at, card: slug, via: fromLink ? 'link' : 'click' });
   if (fromLink) {
     // already at this URL (a pasted link, or Forward onto a modal's entry)
-    modal = { hash, pushed: history.state?.modal === hash };
+    modal = { hash, pushed: history.state?.modal === hash, t0: performance.now() };
     write('replaceState', hash, history.state);
   } else {
-    modal = { hash, pushed: true };
+    modal = { hash, pushed: true, t0: performance.now() };
     write('pushState', hash, { modal: hash });
   }
   return instant;
@@ -161,8 +164,9 @@ export function linkOpened(card) {
 
 export function linkClosed() {
   if (!modal) return;
-  const { hash, pushed } = modal;
+  const { hash, pushed, t0 } = modal;
   modal = null;
+  count('modal_close', { card: hash.split('/')[1], seconds: Math.round((performance.now() - t0) / 1000) });
   if (pushed && history.state?.modal === hash) { skipPop = true; history.back(); }
   else write('replaceState', hashOf(page));
 }

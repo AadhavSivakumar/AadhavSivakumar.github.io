@@ -1,4 +1,5 @@
 import { snapshot } from '../snapshot';
+import { track } from '../analytics';
 import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import { motion } from 'motion/react';
 import GlassTag from './GlassTag';
@@ -66,6 +67,10 @@ export default function Modal({ isOpen, itemData, itemType, cardRect, cardHTML, 
   const [phase, setPhase] = useState('closed');
   const [pick, setPick] = useState(0);            // which gallery item is in the media slot
   const dialogRef = useRef(null);
+  // which gallery item a visitor picks (src/analytics.js); the first is the cover
+  useEffect(() => {
+    if (phase === 'open' && pick > 0) track('gallery_view', { title: itemData?.title || itemData?.modalTitle, item: pick + 1 });
+  }, [pick]);   // eslint-disable-line react-hooks/exhaustive-deps
   const closeRef = useRef(null);
 
   // Move focus INTO the dialog once it is open. Until this, focus stayed on

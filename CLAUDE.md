@@ -3793,6 +3793,19 @@ owner can do.
   user site, so GitHub would move `aadhavsivakumar.github.io/portfolio` (the
   other repo, below) onto that domain too.
 
+**Analytics (Oct 29, the owner: visits, clicks, "as much information as you
+can", "only accessible to me")**: PostHog, with screen recordings, in the
+owner's own PostHog project (`src/analytics.js`). Production only (hostname
+aadhav.dev), loaded at idle after `load` as a lazy chunk, the recorder after
+the opening; `?notrack` opts a browser out (the owner's own visits). Events:
+pageview, autocaptured clicks, `section_view`, `modal_open` / `modal_close`
+(card slug, seconds), `gallery_view`, page leave, rage clicks. Traffic goes
+through **the site's own Worker** (`worker/index.js`, `main` +
+`run_worker_first: ["/ingest/*"]` in wrangler.jsonc; every other path is
+still served straight from the assets) so blockers do not drop it; the
+visitor's IP is forwarded for geolocation. Inert until `KEY` holds the
+project key. Wrangler needs Node 22 (`npx -y -p node@22`); this box has 18.
+
 **aadhav.dev ignores byte ranges** (found Oct 10): Workers static assets
 answer `Range: bytes=0-1` on an .mp4 with 200 and the whole file, where
 GitHub Pages answers 206. A video cannot be scrubbed past what has
