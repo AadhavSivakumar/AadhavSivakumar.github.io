@@ -3,7 +3,7 @@ import SectionTitle from './SectionTitle';
 import PageNext from './PageNext';
 import StarBorder from './reactbits/StarBorder';
 import useScrollReveal from '../hooks/useScrollReveal';
-import { skillGroupsData, resumeDocsData } from '../data/siteData';
+import { skillGroupsData, resumeDocsData, awardsData } from '../data/siteData';
 
 // The RESUME page (the owner: "just make it resume section. The resume should
 // take up most of the space and the skills should be minor in comparison").
@@ -35,6 +35,13 @@ const CVIcon = () => (
     <g opacity="0.45"><PageWithText x={8} y={0} back /></g>
     <g opacity="0.7"><PageWithText x={5} y={1.5} back /></g>
     <PageWithText x={2} y={3} />
+  </svg>
+);
+// a small ribbon medal beside each award
+const AwardIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="9" r="6" />
+    <path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1" />
   </svg>
 );
 const DocIcon = () => (
@@ -145,6 +152,10 @@ export default function Skills({ onCardClick, next }) {
               <DocIcon /><span>{d.title}</span>
             </button>
           ))}
+          <h3 className="resume-side-title">Awards</h3>
+          <ul className="resume-awards">
+            {awardsData.map(a => <li key={a}><AwardIcon /><span>{a}</span></li>)}
+          </ul>
           <h3 className="resume-side-title">Skills</h3>
           <div className="skill-chips">
             {skillGroupsData.map(g => (

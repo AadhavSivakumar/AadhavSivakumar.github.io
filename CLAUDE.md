@@ -1917,6 +1917,13 @@ specific project/modal. Also do the same for each section").
   received), poster at 4 s. The step clips keep their file names, so step N
   is now the modal's item N + 2.
 
+**Oct 29, Awards on the Resume page** (the owner's four, verbatim and in
+their order, `awardsData` in siteData.js; also the JSON-LD `award`): a list
+on the transcripts' surface between Transcripts and Skills (bare text over
+the right stage's robots was hard to read); on short screens it tightens so
+the skill list still shows a row; on phones it is one sideways row above the
+skill chips. Every page still one screen at the five sizes and on phones.
+
 **Oct 9, Resume page** (the owner: "Make the open pdf button and the
 download button bigger"): Open PDF and Download share the side column's
 width, 50px tall at 1rem (were ~100x32 at 0.82rem); no side padding on

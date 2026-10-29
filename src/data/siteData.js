@@ -249,6 +249,15 @@ export const smallProjectsData = [
 // from scripts/pdf-previews.mjs). The transcripts are REDACTED copies (student
 // IDs, birth date removed from the file, not just covered); `tab` is the
 // viewer's short label.
+// The Resume page's Awards list (the owner, Oct 29), in the owner's words and
+// order.
+export const awardsData = [
+  'First Place at Viam Robot Hackathon NYC',
+  'Second Place at LingHacks II',
+  'Best IoT device at HShacks III',
+  'Think Award at Vex Robotics Worlds',
+];
+
 export const resumeDocsData = [
   { id: 'doc-resume', title: 'Resume', embedUrl: '/Resume/Aadhav_Sivakumar_Resume.pdf', pages: ['/Resume/preview/resume-1.webp'] },
   { id: 'doc-cv', title: 'Extended CV', embedUrl: '/Resume/Aadhav_Sivakumar_Extended_CV.pdf', pages: ['/Resume/preview/cv-1.webp', '/Resume/preview/cv-2.webp', '/Resume/preview/cv-3.webp', '/Resume/preview/cv-4.webp', '/Resume/preview/cv-5.webp', '/Resume/preview/cv-6.webp', '/Resume/preview/cv-7.webp'] },
