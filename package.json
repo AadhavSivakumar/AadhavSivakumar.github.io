@@ -6,12 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/copy-static.mjs",
+    "build:chess": "vite build -c vite.chess.config.js",
     "preview": "vite preview"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
     "@react-three/rapier": "^1.5.0",
+    "chess.js": "1.4.0",
     "meshline": "^3.3.1",
     "motion": "^12.42.2",
     "posthog-js": "^1.441.2",

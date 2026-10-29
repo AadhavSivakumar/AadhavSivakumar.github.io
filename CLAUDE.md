@@ -3806,6 +3806,25 @@ still served straight from the assets) so blockers do not drop it; the
 visitor's IP is forwarded for geolocation. Inert until `KEY` holds the
 project key. Wrangler needs Node 22 (`npx -y -p node@22`); this box has 18.
 
+**The chess openings trainer, /chess/ on the GitHub Pages copy ONLY** (Oct
+29, the owner: "make a full interactive chess board/chess playing interface,
+that teaches me openings", then "this does not need to deploy to
+aadhav.dev"). `chess/index.html` + `src/chess/`, vanilla JS (no React),
+chess.js for the rules (pinned to 1.4.0: the engine uses its internal move
+generator). Built by its OWN Vite config (`vite.chess.config.js`, `npm run
+build:chess`, into `dist/chess/`), run only by the Pages workflow;
+Cloudflare runs `npm run build` alone, so aadhav.dev never has it. Not a
+second input in vite.config.js: that renamed `index-*.js` and split a chunk
+shared with the site, so the two copies of the site would stop matching.
+Twelve courses, 30 lines (`openings.js`, each move with a note; every line is
+replayed through chess.js at load and must stay legal), plus ~130 named
+positions for identifying an opening in free play (`book.js`). Learn / Drill
+(three clean runs in a row = learned; progress in localStorage) / Play
+against `engine.js` (a Web Worker: alpha-beta, quiescence, a transposition
+table, piece-square tables; ~70k nodes/s, depth 4-5 at the top level), which
+plays book moves first. Pieces: Lichess's cburnett set, CC BY-SA 3.0,
+credited in the footer (`src/chess/pieces/LICENSE.md`).
+
 **aadhav.dev ignores byte ranges** (found Oct 10): Workers static assets
 answer `Range: bytes=0-1` on an .mp4 with 200 and the whole file, where
 GitHub Pages answers 206. A video cannot be scrubbed past what has
