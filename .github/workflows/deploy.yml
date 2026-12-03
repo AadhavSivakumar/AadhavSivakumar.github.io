@@ -40,12 +40,6 @@ jobs:
       - name: Build
         run: npm run build
 
-      # The chess openings trainer at /chess/ (vite.chess.config.js). Only
-      # this copy has it: Cloudflare's build of aadhav.dev runs `npm run
-      # build` alone.
-      - name: Build the chess page
-        run: npm run build:chess
-
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
